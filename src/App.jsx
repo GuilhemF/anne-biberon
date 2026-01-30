@@ -1,9 +1,9 @@
 // src/App.jsx
-import './App.css'
+
 import BabyCharts from './BabyCharts'
 import BabyNivo from './BabyNivo'
 import BabyRecharts from './BabyRecharts'
-import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import { HashRouter as Router, Routes, Route, Link } from 'react-router-dom';
 
 import Final from "./Final";
 
@@ -11,6 +11,14 @@ function App() {
 
   // Ta grosse variable data (je ne l'affiche pas)
   const data = [
+    // Ajouts du 30/01
+    { "date": "2026-01-30", "time": "23:00", "datetime": "2026-01-30T23:00:00", "quantity_ml": 280 },
+    { "date": "2026-01-30", "time": "18:00", "datetime": "2026-01-30T18:00:00", "quantity_ml": 280 },
+    { "date": "2026-01-30", "time": "12:45", "datetime": "2026-01-30T12:45:00", "quantity_ml": 240 },
+    { "date": "2026-01-30", "time": "08:00", "datetime": "2026-01-30T08:00:00", "quantity_ml": 150 },
+    { "date": "2026-01-30", "time": "02:30", "datetime": "2026-01-30T02:30:00", "quantity_ml": 250 },
+
+    { "date": "2026-01-29", "time": "20:00", "datetime": "2026-01-29T20:00:00", "quantity_ml": 280 },
     { "date": "2026-01-29", "time": "16:30", "datetime": "2026-01-29T16:30:00", "quantity_ml": 240 },
     { "date": "2026-01-29", "time": "12:45", "datetime": "2026-01-29T12:45:00", "quantity_ml": 220 },
     { "date": "2026-01-29", "time": "08:00", "datetime": "2026-01-29T08:00:00", "quantity_ml": 210 },
@@ -654,7 +662,7 @@ function App() {
   // Styles pour le conteneur principal
   const containerStyle = {
     margin: '0 auto',
-    padding: '20px',
+    padding: '1rem',
     fontFamily: 'system-ui, sans-serif',
     backgroundColor: '#fafafa',
     minHeight: '100vh',
@@ -680,29 +688,27 @@ function App() {
   }
 
   return (
-    // <Router>
-    //   <div style={containerStyle}>
-        
-    //     {/* --- LE MENU --- */}
-    //     <nav style={navStyle}>
-    //       <Link to="/" style={linkStyle}>📊 Dashboard</Link>
-    //       <Link to="/final" style={linkStyle}>🏆 Final</Link>
-    //     </nav>
+    <Router>
+      <div style={containerStyle}>
 
-    //     {/* --- LES ROUTES --- */}
-    //     <Routes>
-    //       {/* Route Accueil : Affiche tes graphiques */}
-    //       <Route path="/" element={<Home data={data} />} />
-          
-    //       {/* Route Final : Affiche ta nouvelle page */}
-    //       <Route path="/final" element={<Final data={data} />} />
-    //     </Routes>
+        {/* --- LE MENU --- */}
+        <nav style={navStyle}>
+          <Link to="/" style={linkStyle}>📊 Dashboard</Link>
+          <Link to="/final" style={linkStyle}>🏆 Final</Link>
+        </nav>
 
-    //   </div>
-    // </Router>
-    <div style={{ width: '100%', height: '100%' }}>
-       <Final data={data} />
-    </div>
+        {/* --- LES ROUTES --- */}
+        <Routes>
+          {/* Route Accueil : Affiche tes graphiques */}
+          <Route path="/" element={<Home data={data} />} />
+
+          {/* Route Final : Affiche ta nouvelle page */}
+          <Route path="/final" element={<Final data={data} />} />
+        </Routes>
+
+      </div>
+    </Router>
+
   )
 }
 function Home({ data }) {
@@ -717,10 +723,10 @@ function Home({ data }) {
 
       <h2>ChartJS</h2>
       <BabyCharts data={data} />
-      
+
       <h2>Nivo</h2>
       <BabyNivo data={data} />
-      
+
       <h2>Recharts</h2>
       <BabyRecharts data={data} />
     </>
@@ -728,57 +734,3 @@ function Home({ data }) {
 }
 
 export default App
-
-/*
-C'est un excellent début ! Tu as réussi la partie technique (afficher la data), maintenant on va passer à la partie "Creative Direction" pour transformer ce tableau de bord d'ingénieur en une interface Awwwards émotionnelle et premium.
-
-Ton screenshot montre une "Scroll Page" très verticale. Pour atteindre le niveau Awwwards, il faut casser cette linéarité, travailler la hiérarchie visuelle et injecter de l'émotion (c'est un bébé, pas un cours de bourse !).
-
-Voici mes 5 piliers pour un redesign "Premium Baby Dashboard" :
-
-1. L'Harmonie Visuelle (La "Vibe")
-Actuellement, tu as du vert "GitHub", du rose "Barbie", du orange "DDE" et du bleu "Windows". Ça manque de cohérence.
-
-Palette "Soft & Organic" : Pars sur des tons "Lait, Lin, Sauge, Terracotta doux". Fini le blanc pur (#FFFFFF) et le noir pur (#000000).
-
-Fond : Cream / Off-white (#FDFCF8) ou un gris très chaud (#FAFAF9).
-
-Cartes : Blanc pur avec une ombre très diffuse ou un effet "Glassmorphism" léger.
-
-Textes : Gris ardoise (#374151) ou Bleu nuit profond (#1E293B). Jamais de noir.
-
-Accents (Data) : Une palette monochrome ou analogue. Par exemple, un dégradé de Terracotta pour le volume, et Sauge pour le sommeil.
-
-2. Typographie : Le "Character"
-C'est ce qui fait 50% du design Awwwards.
-
-Titres (Serif) : Utilise une police avec de la personnalité pour les titres (H1, H2). Quelque chose de rond, chaleureux.
-
-Suggestions : Fraunces, Recoleta, ou Cooper BT.
-
-Data (Sans-Serif) : Pour les chiffres et les axes, une police géométrique et lisible.
-
-Suggestions : Satoshi, General Sans, ou Inter (classique mais efficace).
-
-3. Layout : Le "Bento Grid"
-Arrête d'empiler les graphiques les uns sous les autres. Utilise une grille CSS (Grid Layout) pour créer un tableau de bord compact et dynamique, style "Bento Box".
-
-KPIs en haut : 3 ou 4 petites cartes carrées tout en haut avec les chiffres clés du jour (ex: "Dernier biberon : 14h30", "Total jour : 650ml").
-
-Le Graphique Star : Ton "Scatter Plot" (Rythme) ou tes "Barres" doivent prendre une case large (2 colonnes).
-
-Les Graphiques Secondaires : L'horloge (Radial) peut être dans un carré plus petit.
-
-4. UI & Micro-détails (La touche Premium)
-Border Radius : Sois généreux. Passe de 16px à 24px ou 32px. Ça rend tout plus "doux", comme l'univers bébé.
-
-Padding : Laisse respirer tes graphiques. Le vide (whitespace) est un élément de design.
-
-Titres "Data Storytelling" : Au lieu de "Volume cumulé (ml)", écris : "L'appétit de bébé aujourd'hui". Humanise la data.
-
-Supprimer le bruit :
-
-Enlève les quadrillages de fond (Grid lines) ou mets-les en pointillés très clairs.
-
-Enlève les axes (la ligne noire verticale/horizontale), garde juste les labels (12h, 14h...).
-*/
